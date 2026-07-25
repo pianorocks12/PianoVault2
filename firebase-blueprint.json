@@ -1,0 +1,220 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "User profile containing public user details and metadata",
+      "type": "object",
+      "properties": {
+        "username": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["username", "createdAt"]
+    },
+    "Piano": {
+      "title": "Piano Record",
+      "description": "A piano cataloged by the user",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "brand": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "model": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "type": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "size": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "serialNumber": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "year": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "finishColor": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "keys": {
+          "type": "integer"
+        },
+        "pedals": {
+          "type": "integer"
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "dateSeen": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "datePlayed": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "seen": {
+          "type": "boolean"
+        },
+        "played": {
+          "type": "boolean"
+        },
+        "rating": {
+          "type": "integer"
+        },
+        "condition": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "tags": {
+          "type": "array"
+        },
+        "favorite": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "deleted": {
+          "type": "boolean"
+        },
+        "needsSync": {
+          "type": "boolean"
+        },
+        "hasCloudPhotos": {
+          "type": "boolean"
+        },
+        "cloudPhotoCount": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "brand",
+        "model",
+        "type",
+        "size",
+        "serialNumber",
+        "year",
+        "finishColor",
+        "keys",
+        "pedals",
+        "location",
+        "dateSeen",
+        "datePlayed",
+        "seen",
+        "played",
+        "rating",
+        "condition",
+        "notes",
+        "tags",
+        "favorite",
+        "createdAt"
+      ]
+    },
+    "PianoPhoto": {
+      "title": "Piano Photo",
+      "description": "An individual piano photo synced on demand",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "pianoId": { "type": "string", "maxLength": 128 },
+        "dataUrl": { "type": "string", "maxLength": 1048576 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "pianoId", "dataUrl", "updatedAt"]
+    },
+    "PublicPianoListing": {
+      "title": "Public Piano Listing",
+      "description": "A public piano shared on the Community Map",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "brand": { "type": "string", "maxLength": 128 },
+        "model": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "maxLength": 64 },
+        "privacyLevel": { "type": "string", "enum": ["exact", "fuzzed", "hidden"] },
+        "sharedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "brand", "model", "type", "privacyLevel", "sharedAt", "updatedAt"]
+    },
+    "CommunityReport": {
+      "title": "Community Report",
+      "description": "Report filed against a public piano listing",
+      "type": "object",
+      "properties": {
+        "pianoId": { "type": "string", "maxLength": 128 },
+        "reason": { "type": "string", "maxLength": 200 },
+        "reporterUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["pianoId", "reason", "reporterUid", "createdAt"]
+    },
+    "CommunityUserRole": {
+      "title": "Community User Role",
+      "description": "User moderation role and block state for Community Map",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "role": { "type": "string", "enum": ["operator", "manager", "user"] },
+        "isBlocked": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{username}/profile/user_profile": {
+      "schema": "UserProfile",
+      "description": "The user's authentication and profile record"
+    },
+    "/users/{username}/library/{pianoId}": {
+      "schema": "Piano",
+      "description": "The user's cataloged piano records"
+    },
+    "/users/{username}/library/{pianoId}/photos/{photoId}": {
+      "schema": "PianoPhoto",
+      "description": "Individually synced high-quality piano photos"
+    },
+    "/publicPianos/{pianoId}": {
+      "schema": "PublicPianoListing",
+      "description": "Listings published to the shared Community Map"
+    },
+    "/publicPianoReports/{reportId}": {
+      "schema": "CommunityReport",
+      "description": "User reports against Community Map listings"
+    },
+    "/communityUserRoles/{uid}": {
+      "schema": "CommunityUserRole",
+      "description": "Moderation roles and block statuses for users"
+    }
+  }
+}

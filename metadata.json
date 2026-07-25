@@ -1,0 +1,8 @@
+{
+  "name": "PianoVault",
+  "description": "An offline-first PWA to catalog pianos you\u0027ve seen or played, featuring detailed records, photo storage, statistics, and achievements.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,305 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, Cambria, serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Map Tailwind neutral/slate utility colors to our premium museum variables */
+  --color-neutral-950: var(--bg-app);
+  --color-neutral-900: var(--bg-card);
+  --color-neutral-850: var(--bg-card-hover);
+  --color-neutral-800: var(--border-color);
+  --color-neutral-700: var(--border-color-hover);
+  --color-neutral-600: var(--text-muted);
+  --color-neutral-500: var(--text-muted);
+  --color-neutral-400: var(--text-tertiary);
+  --color-neutral-300: var(--text-secondary);
+  --color-neutral-200: var(--text-secondary);
+  --color-neutral-100: var(--text-primary);
+  --color-neutral-50: var(--text-primary);
+
+  /* Map Amber to the active Accent colors */
+  --color-amber-400: var(--color-accent);
+  --color-amber-500: var(--color-accent);
+  --color-amber-600: var(--color-accent-hover);
+  --color-amber-700: var(--color-accent-hover);
+
+  /* Semantic Design Token mappings */
+  --color-app-background: var(--app-background);
+  --color-page-background: var(--page-background);
+  --color-surface: var(--surface);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-overlay: var(--surface-overlay);
+  --color-input-background: var(--input-background);
+  --color-card-background: var(--card-background);
+  --color-modal-background: var(--modal-background);
+  --color-sidebar-background: var(--sidebar-background);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-text-disabled: var(--text-disabled);
+  --color-text-inverse: var(--text-inverse);
+  --color-text-on-accent: var(--text-on-accent);
+  --color-text-success: var(--text-success);
+  --color-text-warning: var(--text-warning);
+  --color-text-danger: var(--text-danger);
+
+  --color-border-primary: var(--border-primary);
+  --color-border-secondary: var(--border-secondary);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-focused: var(--border-focused);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-pressed: var(--accent-pressed);
+  --color-accent-disabled: var(--accent-disabled);
+
+  --color-primary-button-background: var(--primary-button-background);
+  --color-primary-button-text: var(--primary-button-text);
+  --color-secondary-button-background: var(--secondary-button-background);
+  --color-secondary-button-text: var(--secondary-button-text);
+  --color-destructive-button-background: var(--destructive-button-background);
+  --color-destructive-button-text: var(--destructive-button-text);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-info: var(--info);
+
+  --color-played-pin: var(--played-pin);
+  --color-seen-pin: var(--seen-pin);
+  --color-cluster-background: var(--cluster-background);
+  --color-cluster-text: var(--cluster-text);
+
+  --color-chart-text: var(--chart-text);
+  --color-chart-grid: var(--chart-grid);
+  --color-chart-axis: var(--chart-axis);
+  --color-chart-background: var(--chart-background);
+
+  --color-analytics-text: var(--analytics-text);
+  --color-analytics-secondary: var(--analytics-secondary);
+  --color-analytics-border: var(--analytics-border);
+
+  --color-achievement-title: var(--achievement-title);
+  --color-achievement-subtitle: var(--achievement-subtitle);
+  --color-achievement-border: var(--achievement-border);
+
+  --color-nav-background: var(--nav-background);
+  --color-nav-text: var(--nav-text);
+  --color-nav-selected: var(--nav-selected);
+  --color-nav-unselected: var(--nav-unselected);
+}
+
+:root {
+  /* Dynamic Museum Theme Custom Properties (Defaulting to Ivory & Walnut) */
+  --bg-app: #F6F2EA;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #FAF7F2;
+  --bg-card-glass: rgba(255, 255, 255, 0.75);
+  --bg-card-hover-glass: rgba(250, 247, 242, 0.85);
+  --bg-input: #FAF7F2;
+  --border-color: #E7DED3;
+  --border-color-hover: #D1C4B4;
+
+  /* Dynamically scoped core variables */
+  --text-primary: var(--root-text-primary);
+  --text-secondary: var(--root-text-secondary);
+  --text-tertiary: var(--root-text-muted);
+  --text-muted: var(--root-text-muted);
+
+  --color-accent: #8A6A4A;
+  --color-accent-hover: #705439;
+  --shadow-card: 0 10px 30px -10px rgba(138, 106, 74, 0.06), 0 1px 3px rgba(138, 106, 74, 0.02);
+}
+
+/* Automatically scope contrast variables inside cards, panels, modals and dialogs */
+.premium-card,
+.frosted-card,
+.bg-neutral-900,
+.bg-neutral-850,
+[role="dialog"],
+.modal-content {
+  --text-primary: var(--card-text-primary);
+  --text-secondary: var(--card-text-secondary);
+  --text-tertiary: var(--card-text-muted);
+  --text-muted: var(--card-text-muted);
+}
+
+/* Scope contrast variables for form inputs */
+input, textarea, select {
+  --text-primary: var(--input-text-primary);
+  --text-secondary: var(--input-text-secondary);
+  --text-tertiary: var(--input-text-muted);
+  --text-muted: var(--input-text-muted);
+}
+
+/* Custom Scrollbar Styles for a high-fidelity feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-app);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
+html, body {
+  overflow: hidden;
+  height: 100%;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  transition: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+              color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  font-family: var(--font-sans);
+}
+
+/* Ensure dark containers on any theme get perfect, high-contrast light text colors */
+.bg-black,
+.bg-stone-950,
+.bg-neutral-950,
+header,
+footer,
+[class*="bg-amber-500"],
+[class*="bg-amber-600"],
+[class*="bg-rose-"],
+[class*="bg-red-"],
+[class*="bg-emerald-"],
+[class*="bg-indigo-"],
+[class*="bg-blue-"] {
+  --text-primary: #FAFBFD !important;
+  --text-secondary: #DCD0C7 !important;
+  --text-tertiary: #9E9485 !important;
+  --text-muted: #8A7D73 !important;
+}
+
+.keep-text-white {
+  color: #FAFBFD !important;
+}
+.keep-text-light-gray {
+  color: #DCD0C7 !important;
+}
+
+/* Smooth active focus outline classes */
+*:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Base Utility Classes */
+.museum-glow {
+  box-shadow: 0 0 25px -3px rgba(138, 106, 74, 0.05);
+}
+
+.museum-glow-strong {
+  box-shadow: 0 0 45px -5px rgba(138, 106, 74, 0.12);
+}
+
+/* Premium & Frosted Glass Card Styles */
+.premium-card,
+.frosted-card {
+  background-color: var(--bg-card-glass) !important;
+  border: 1px solid var(--border-color);
+  border-radius: 1.25rem; /* 20px */
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(5.33px) saturate(130%);
+  -webkit-backdrop-filter: blur(5.33px) saturate(130%);
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: transform, backdrop-filter;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.premium-card:hover,
+.frosted-card:hover {
+  background-color: var(--bg-card-hover-glass) !important;
+  transform: translateY(-2px) translateZ(0);
+  box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.12);
+  border-color: var(--border-color-hover);
+}
+
+/* Disable animations helper if toggled off in settings */
+.no-animations * {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Smooth Page Transitions */
+.page-enter {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Premium Keyframe Animations */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px -3px var(--color-accent);
+  }
+  50% {
+    box-shadow: 0 0 30px 2px var(--color-accent);
+  }
+}
+
+.badge-glow {
+  animation: pulseGlow 3s infinite ease-in-out;
+}
+
+/* MapLibre GL Custom Popup Styles */
+.maplibregl-popup-content {
+  background-color: #ffffff !important;
+  color: #171717 !important;
+  border-radius: 14px !important;
+  padding: 12px !important;
+  box-shadow: 0 12px 32px -4px rgba(0, 0, 0, 0.4), 0 2px 6px rgba(0, 0, 0, 0.15) !important;
+  border: 1px solid #e5e7eb !important;
+}
+
+.maplibregl-popup-close-button {
+  color: #6b7280 !important;
+  font-size: 16px !important;
+  padding: 4px 8px !important;
+  border-radius: 8px !important;
+}
+
+.maplibregl-popup-close-button:hover {
+  background-color: #f3f4f6 !important;
+  color: #111827 !important;
+}
+
+.maplibregl-popup-tip {
+  border-top-color: #ffffff !important;
+  border-bottom-color: #ffffff !important;
+}
